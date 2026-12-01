@@ -4578,7 +4578,6 @@ outlet_id,area,cost_for_two,rating,votes,online_order,cuisine
 2094,Bellandur,400.0,3.7,23,False,Fast Food
 2095,Bellandur,200.0,3.7,23,False,Bakery
 2095,Bellandur,200.0,3.7,23,False,Fast Food
-2095,Bellandur,200.0,3.7,23,False,Fast Food
 2096,Bellandur,1200.0,4.0,468,True,North Indian
 2097,Bellandur,200.0,,0,False,North Indian
 2098,Bellandur,250.0,3.9,62,True,Fast Food
@@ -11953,7 +11952,6 @@ outlet_id,area,cost_for_two,rating,votes,online_order,cuisine
 5242,Indiranagar,400.0,3.5,27,True,Desserts
 5242,Indiranagar,400.0,3.5,27,True,Bakery
 5243,Indiranagar,300.0,4.0,292,True,Desserts
-5244,Indiranagar,300.0,3.9,84,True,Ice Cream
 5244,Indiranagar,300.0,3.9,84,True,Ice Cream
 5245,Indiranagar,300.0,,0,True,Ice Cream
 5245,Indiranagar,300.0,,0,True,Desserts

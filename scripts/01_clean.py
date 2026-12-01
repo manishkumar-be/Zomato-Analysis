@@ -130,6 +130,9 @@ cz = (df[["outlet_id", "area", "cost_for_two", "rating", "votes", "online_order"
         .explode("cuisine"))
 cz["cuisine"] = cz["cuisine"].str.strip()
 cz = cz.drop(columns="cuisines")
+dup = cz.duplicated(["outlet_id", "cuisine"])
+note(f"Cuisine table: removed {dup.sum()} duplicate outlet-cuisine pairs (e.g. 'Ice Cream, Ice Cream')")
+cz = cz[~dup]
 cz.to_csv(OUT / "zomato_cuisines.csv", index=False)
 note(f"Saved data/zomato_cuisines.csv -> {len(cz):,} outlet-cuisine rows, {cz['cuisine'].nunique()} cuisines")
 

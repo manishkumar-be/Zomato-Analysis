@@ -4,7 +4,8 @@ Recruiters in India often ask for Power BI. This guide rebuilds the analysis as 
 cleaned files. Take screenshots of the finished report for your GitHub README and LinkedIn.
 
 ## 1. Load the data
-1. **Get Data → Text/CSV**, then load `data/zomato_clean.csv` (table name `Restaurants`) and `data/zomato_cuisines.csv` (`Cuisines`).
+1. **Option A, from MySQL (recommended, since it shows a database skill):** **Get Data → MySQL database**, server `localhost`, database `zomato`, and select the `restaurants` and `cuisines` tables (plus the `delivery_segment` view if you like). You may need to install the MySQL Connector/NET once. In MySQL the yes/no columns are stored as `0`/`1`, so in the DAX below write `= 1` instead of `= TRUE ()`.
+   **Option B, from the CSVs:** **Get Data → Text/CSV**, then load `data/zomato_clean.csv` (table name `Restaurants`) and `data/zomato_cuisines.csv` (`Cuisines`).
 2. In Power Query, check the types: `rating`, `cost_for_two` and `votes` = Decimal/Whole number; `online_order`, `book_table`, `is_chain` and `is_rated` = True/False.
 3. **Model view:** relate `Restaurants[outlet_id]` 1 → * `Cuisines[outlet_id]` (single direction).
 4. Sort `price_band` by `cost_for_two`: add a column `Price Order = SWITCH([price_band], "Budget (<=300)",1, "Value (301-600)",2, "Mid (601-1000)",3, "Premium (1001-2000)",4, "Luxury (2000+)",5)` and use **Sort by column**.

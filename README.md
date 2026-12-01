@@ -18,9 +18,9 @@
 |---|---|
 | **Data** | [Zomato Bangalore Restaurants (Kaggle)](https://www.kaggle.com/datasets/himanshupoddar/zomato-bangalore-restaurants): 51,717 listings, 574 MB, scraped March 2019 |
 | **After cleaning** | **12,440 unique restaurants** in 93 neighbourhoods, 106 cuisines, 2.29M customer votes |
-| **Tools** | Python (pandas, matplotlib), SQL (DuckDB / PostgreSQL), Jupyter |
+| **Tools** | Python (pandas, matplotlib), **MySQL 8.0**, Jupyter, Power BI (guide) |
 | **Techniques** | Data cleaning & de-duplication · KPI design · controlled comparisons · percentile-rank scoring model · sensitivity analysis · location quotient |
-| **Deliverables** | Cleaned dataset · 10 SQL queries · analysis notebook · 7 charts · recommendations |
+| **Deliverables** | Cleaned dataset · MySQL database (schema + loader + 10 queries) · analysis notebook · 7 charts · recommendations |
 
 ## 🧹 1. Data cleaning: the biggest finding came first
 
@@ -146,15 +146,17 @@ zomato-bangalore-analysis/
 ├── data/
 │   ├── raw/                     ← put zomato.csv here (not in repo: 574 MB)
 │   ├── zomato_clean.csv         ← 12,440 outlets x 26 columns
-│   ├── zomato_cuisines.csv      ← 28,711 outlet-cuisine rows
+│   ├── zomato_cuisines.csv      ← 28,709 outlet-cuisine rows
 │   └── cleaning_log.txt
 ├── scripts/
 │   ├── 01_clean.py              ← raw → clean
 │   └── build_notebook.py        ← generates the notebook
 ├── sql/
-│   ├── analysis.sql             ← 10 business queries (CTEs, window functions, percentiles)
-│   ├── run_sql.py               ← runs them all with DuckDB
-│   └── query_results.txt
+│   ├── 01_schema.sql            ← MySQL database, tables, indexes, views
+│   ├── 02_load_data.sql         ← LOAD DATA from the cleaned CSVs
+│   ├── 03_analysis.sql          ← 10 business queries (CTEs, window functions, medians)
+│   ├── run_sql.py               ← runs all three files from Python (PyMySQL)
+│   └── query_results.txt        ← output of every query
 ├── notebooks/
 │   ├── zomato_analysis.ipynb    ← full analysis with outputs
 │   └── zomato_analysis.html     ← same, viewable in any browser
@@ -168,14 +170,33 @@ zomato-bangalore-analysis/
 ## ▶️ How to reproduce
 ```bash
 pip install -r requirements.txt
-# 1. Download zomato.csv from Kaggle into data/raw/
-python scripts/01_clean.py
-# 2. SQL analysis
-python sql/run_sql.py
+
+# 1. Clean the data (download zomato.csv from Kaggle into data/raw/ first)
+python scripts/01_clean.py        # the cleaned CSVs are already in data/, so this step is optional
+
+# 2. MySQL 8.0, run from the project root
+mysql -u root -p -e "SET GLOBAL local_infile = 1;"
+mysql -u root -p < sql/01_schema.sql
+mysql --local-infile=1 -u root -p zomato < sql/02_load_data.sql
+mysql -u root -p zomato < sql/03_analysis.sql
+#    ...or do all three from Python:
+MYSQL_USER=root MYSQL_PASSWORD=yourpassword python sql/run_sql.py
+
 # 3. Notebook
 jupyter notebook notebooks/zomato_analysis.ipynb
 ```
 
+**MySQL Workbench:** open each `.sql` file and run it in order (⚡). For the load step, enable
+`OPT_LOCAL_INFILE=1` (Edit Connection → Advanced → Others) and change the two file paths in
+`02_load_data.sql` to full paths, e.g. `C:/Users/you/Zomato-Analysis/data/zomato_clean.csv`.
+
+### SQL design notes
+- **Schema:** `restaurants` (1 row per outlet, primary key `outlet_id`) and `cuisines` (1 row per outlet × cuisine, foreign key to `restaurants`), with indexes on area, cuisine and the delivery-segment filter.
+- **Views:** `delivery_segment` and `delivery_cuisines` hold the client's segment (online ordering, ₹800 or less) so every query uses the same definition.
+- **Medians without `MEDIAN()`:** MySQL has no median function, so the queries number rows with `ROW_NUMBER() OVER (PARTITION BY …)` and average the middle one or two.
+- **Data-quality catch:** the `cuisines` primary key rejected 2 rows where the source lists a cuisine twice (`"Ice Cream, Ice Cream"`). The cleaning script now removes them.
+- **Precision:** MySQL keeps 4 decimals per division, so the location quotient is written as a single division to match the Python results exactly.
+
 ## 💡 Skills demonstrated
-`Data cleaning` `De-duplication` `SQL: CTEs, window functions, PERCENT_RANK, conditional aggregation` `pandas`
+`Data cleaning` `De-duplication` `MySQL: schema design, LOAD DATA, views, CTEs, window functions, PERCENT_RANK, conditional aggregation` `pandas`
 `Confounder control` `Scoring model design` `Sensitivity analysis` `Location quotient` `Data storytelling` `Business recommendations`
