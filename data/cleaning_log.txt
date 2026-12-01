@@ -1,0 +1,8 @@
+Raw rows: 51,717  columns: 15
+Encoding: 269 rows with garbled names repaired (e.g. 'CafÃÂ©' -> 'Café')
+Rating: 2,208 rows marked NEW, 10,052 rows without a numeric rating (NEW, '-' or blank)
+Cost: 346 rows missing cost_for_two
+De-duplication: 51,717 rows -> 12,464 unique outlets (39,253 repeat listings removed, 76% of raw rows)
+Dropped 24 outlets with no area or no cuisine
+Saved data/zomato_clean.csv  -> 12,440 outlets, 26 columns
+Saved data/zomato_cuisines.csv -> 28,711 outlet-cuisine rows, 106 cuisines

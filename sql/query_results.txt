@@ -1,0 +1,116 @@
+
+=== Q1. Market KPIs ===
+ outlets  neighbourhoods  brands  avg_rating  median_cost_for_two  pct_online_order  pct_table_booking  pct_rated_4_plus  total_votes
+   12440              93    8753        3.63                400.0              52.0                7.7              22.8    2290451.0
+
+=== Q2. Top 10 areas by total demand, with demand per competitor ===
+                 area  outlets  total_votes  votes_per_outlet  avg_rating  demand_rank
+          Indiranagar      523     257468.0             492.0        3.79            1
+Koramangala 5th Block      266     180147.0             677.0        3.93            2
+           Whitefield      882     150242.0             170.0        3.60            3
+         Marathahalli      681     137371.0             202.0        3.53            4
+                  HSR      704     114791.0             163.0        3.64            5
+             JP Nagar      522      89698.0             172.0        3.62            6
+            Jayanagar      366      87846.0             240.0        3.76            7
+                  BTM      728      71561.0              98.0        3.57            8
+        Sarjapur Road      338      67541.0             200.0        3.60            9
+         Malleshwaram      237      61748.0             261.0        3.73           10
+
+=== Q3. Price band vs rating ===
+         price_band  outlets  avg_rating  pct_4_plus  median_votes
+     Budget (<=300)     3288        3.55        12.0          24.0
+    Value (301-600)     3843        3.57        17.4          55.0
+     Mid (601-1000)     1488        3.71        34.8         152.5
+Premium (1001-2000)      660        4.10        70.8         548.0
+     Luxury (2000+)      108        4.14        77.8         280.0
+
+=== Q4. Online ordering effect, controlled for price band ===
+         price_band  rating_online  rating_offline  med_votes_online  med_votes_offline
+     Budget (<=300)           3.59            3.48              34.0               15.0
+    Value (301-600)           3.61            3.48              77.0               26.0
+     Mid (601-1000)           3.75            3.64             217.0               70.0
+Premium (1001-2000)           4.18            4.05             860.0              383.0
+
+=== Q5. Table booking: naive gap vs within-price-band gap ===
+ naive_gap  avg_within_band_gap
+      0.54                 0.34
+
+=== Q6. Chains vs independents ===
+           segment  outlets  avg_rating  median_votes  pct_online
+       Independent     6534        3.62          45.0        55.0
+Chain (3+ outlets)     2906        3.63          74.5        72.3
+
+=== Q7. Top 10 biggest chains in Bangalore ===
+             name  outlets  avg_rating  total_votes
+  Cafe Coffee Day       54        3.21       1568.0
+        Just Bake       38        3.35       1304.0
+   Domino's Pizza       38        3.49      11793.0
+        Pizza Hut       37        3.33      10741.0
+Five Star Chicken       37        3.39       1543.0
+           Faasos       29        3.94       6315.0
+              KFC       28        3.63      10738.0
+   Baskin Robbins       27        3.52       1020.0
+     Kanti Sweets       27        3.86       2531.0
+      Sweet Truth       26        3.94        875.0
+
+=== Q8. Cuisine demand vs supply in the delivery segment ===
+    cuisine  outlets  median_votes  avg_rating  pct_weak_rivals  pct_chain
+      Pizza      280         159.5        3.65             32.2       63.6
+    Mughlai      235         155.0        3.70             25.2       40.4
+   American       98         140.5        3.77             20.0       55.1
+    Seafood      232         136.5        3.67             23.7       31.5
+       Cafe      334         126.5        3.85             14.6       25.7
+    Italian      246         125.5        3.79             17.0       41.9
+       Thai       84         119.0        3.72             27.6       39.3
+      Salad       90         118.5        3.70             27.2       48.9
+      Asian       57         112.0        3.80             25.5       33.3
+     Burger      286         103.5        3.68             28.4       59.1
+     Kerala      145          94.0        3.59             30.5       16.6
+    Mexican       46          84.0        3.89              6.7       50.0
+      Kebab      125          83.0        3.53             42.5       42.4
+      Momos      171          82.0        3.66             28.3       36.8
+Continental      293          80.0        3.80             16.5       35.2
+
+=== Q9. Area opportunity score (delivery segment) ===
+                 area  outlets  total_votes  median_votes  pct_weak_rivals  opportunity_score
+          Brookefield       97      21588.0          86.0             31.5               71.9
+          Indiranagar      231      74844.0          77.0             24.1               69.7
+         Banashankari      129      27283.0          87.0             26.0               68.9
+         Marathahalli      333      52361.0          46.0             39.2               68.9
+            Jayanagar      197      47497.0          91.0             19.9               68.6
+   Jeevan Bhima Nagar       56      11514.0         158.0             32.1               68.3
+Koramangala 5th Block      139      56530.0         149.0             10.0               67.2
+                  HSR      425      66119.0          51.0             28.1               65.6
+    Bannerghatta Road      241      27871.0          42.0             42.5               63.1
+      Electronic City      303      38043.0          39.0             38.7               58.3
+
+=== Q10. Location quotient: cuisine share in an area vs city share ===
+              area      cuisine  location_quotient
+       Brookefield        Asian               0.00
+       Brookefield     American               0.63
+       Brookefield        Salad               0.69
+       Brookefield North Indian               0.91
+       Brookefield      Chinese               1.20
+       Brookefield      Seafood               1.33
+       Brookefield      Mughlai               2.11
+       Indiranagar      Chinese               0.72
+       Indiranagar North Indian               0.84
+       Indiranagar      Seafood               0.90
+       Indiranagar      Mughlai               1.11
+       Indiranagar        Salad               1.73
+       Indiranagar        Asian               1.82
+       Indiranagar     American               2.12
+Jeevan Bhima Nagar        Asian               0.00
+Jeevan Bhima Nagar      Chinese               0.89
+Jeevan Bhima Nagar      Mughlai               0.91
+Jeevan Bhima Nagar     American               1.09
+Jeevan Bhima Nagar North Indian               1.13
+Jeevan Bhima Nagar        Salad               1.19
+Jeevan Bhima Nagar      Seafood               2.77
+      Marathahalli     American               0.18
+      Marathahalli        Asian               0.32
+      Marathahalli        Salad               0.40
+      Marathahalli      Seafood               0.93
+      Marathahalli      Mughlai               1.00
+      Marathahalli      Chinese               1.28
+      Marathahalli North Indian               1.38
